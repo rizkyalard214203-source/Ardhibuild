@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ardhi Konstruksi | Pengalaman 20 Tahun & Garansi 2 Tahun</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --light: #f4f7f6;
+            --white: #ffffff;
+            --dark: #1a252f;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            margin: 0; 
+            color: #333; 
+            line-height: 1.6; 
+            background: var(--light); 
+            scroll-behavior: smooth;
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.9)), 
+                        url('https://images.unsplash.com/photo-1541913057-945f743c7265?auto=format&fit=crop&w=1350&q=80'); /* Background Tekstur Arsitektur */
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 20px;
+            text-align: center;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; }
+        .hero p { font-size: 1.2rem; max-width: 800px; margin: 0 auto 30px; opacity: 0.9; }
+        .btn-main {
+            background: var(--accent);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-main:hover { background: #d35400; transform: translateY(-3px); }
+
+        /* TENTANG KAMI (Substitusi Portofolio) */
+        .about {
+            padding: 80px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .about h2 { color: var(--primary); font-size: 2rem; }
+        .about-text { font-size: 1.1rem; color: #555; margin-bottom: 40px; }
+
+        /* KEUNGGULAN SECTION */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px 20px 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-bottom: 5px solid var(--accent);
+            transition: 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-10px); }
+        .feature-card h3 { color: var(--primary); margin-bottom: 15px; }
+
+        /* KALKULATOR SECTION */
+        .calc-section { background: #ebf0f1; padding: 80px 20px; }
+        .calc-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .calc-container h2 { text-align: center; color: var(--primary); margin-top: 0; }
+        .form-group { margin-bottom: 25px; }
+        label { display: block; margin-bottom: 10px; font-weight: bold; color: var(--primary); }
+        select, input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            outline: none;
+        }
+        select:focus, input:focus { border-color: var(--accent); }
+        
+        #result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #fff8f2;
+            border: 2px dashed var(--accent);
+            border-radius: 10px;
+            display: none;
+            text-align: center;
+        }
+
+        /* CONTACT & FOOTER */
+        .footer { background: var(--dark); color: white; padding: 80px 20px 30px; }
+        .footer-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        .contact-box { background: rgba(255,255,255,0.05); padding: 30px; border-radius: 12px; }
+        .wa-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #25D366;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+        .wa-btn:hover { filter: brightness(1.1); }
+        .copyright {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>Ardhi Konstruksi</h1>
+        <p>Solusi Konstruksi Terpercaya sejak 2006. Kami membangun dengan integritas, ketelitian teknis, dan komitmen penuh terhadap kepuasan pelanggan.</p>
+        <a href="#kalkulator" class="btn-main">Hitung Estimasi Biaya</a>
+    </header>
+
+    <section class="about">
+        <h2>Kualitas Tanpa Kompromi</h2>
+        <div class="about-text">
+            Membangun bukan sekadar menyusun bata, tapi menciptakan ruang aman bagi masa depan. Dengan <strong>pengalaman 20 tahun</strong> di industri konstruksi, kami memahami setiap detail teknis untuk memastikan bangunan Anda kokoh dan presisi. Kepercayaan Anda adalah prioritas kami, itulah mengapa kami memberikan <strong>garansi struktur selama 2 tahun</strong>.
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card">
+            <h3>🏗️ 20 Tahun Jam Terbang</h3>
+            <p>Telah menangani ratusan proyek mulai dari hunian pribadi hingga ruko komersial dengan standar keamanan tinggi.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🛡️ Garansi 2 Tahun</h3>
+            <p>Jaminan kualitas pasca-konstruksi. Kami bertanggung jawab penuh atas kekuatan struktur bangunan Anda.</p>
+        </div>
+        <div class="feature-card">
+            <h3>📊 Akurasi Harga 2026</h3>
+            <p>Sistem transparansi biaya menggunakan basis data harga material bangunan rata-rata tahun 2026.</p>
+        </div>
+    </section>
+
+    <section class="calc-section" id="kalkulator">
+        <div class="calc-container">
+            <h2>Estimasi Biaya Proyek</h2>
+            <div class="form-group">
+                <label>Pilih Jenis Proyek</label>
+                <select id="tipe">
+                    <option value="5500000">Bangun Rumah Tinggal</option>
+                    <option value="4500000">Bangun Ruko / Kantor</option>
+                    <option value="3500000">Renovasi Skala Besar (Struktur/Atap)</option>
+                    <option value="1500000">Renovasi Skala Ringan (Finishing)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Rencana Luas Bangunan ($m^2$)</label>
+                <input type="number" id="luas" placeholder="Masukkan luas dalam meter persegi" min="1">
+            </div>
+            <button class="btn-main" style="width:100%; border-radius:8px;" onclick="hitungBiaya()">Lihat Estimasi Harga</button>
+
+            <div id="result">
+                <h3 style="margin:0; color: var(--primary);">Perkiraan Total Biaya:</h3>
+                <p id="total" style="font-size: 2rem; color: var(--accent); font-weight: bold; margin: 10px 0;"></p>
+                <small style="color: #777;">*Harga adalah estimasi berdasarkan harga material rata-rata 2026. Harga final akan ditentukan setelah survei lokasi.</small>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="contact-box">
+                <h3 style="color: var(--accent); margin-top:0;">📍 Lokasi Kantor</h3>
+                <p><strong>Ardhi Konstruksi</strong><br>
+                Jl. Hj. Paten RT 01 RW 10,<br>
+                Pondok Karya, Pondok Betung,<br>
+                Tangerang Selatan, Banten</p>
+                <p>📧 rizky042103@gmail.com</p>
+            </div>
+
+            <div style="background: var(--white); color: #333; padding: 30px; border-radius: 12px;">
+                <h3 style="margin-top:0; text-align: center;">Hubungi Kami</h3>
+                <p style="text-align: center; font-size: 0.9rem; margin-bottom: 20px;">Klik tombol di bawah untuk terhubung langsung dengan tim kami:</p>
+                
+                <a href="https://wa.me/628988934644" class="wa-btn">
+                    WhatsApp 1 (0898-8934-644)
+                </a>
+
+                <a href="https://wa.me/6282334910530" class="wa-btn">
+                    WhatsApp 2 (0823-3491-0530)
+                </a>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 Ardhi Konstruksi. Professional Building Services.
+        </div>
+    </footer>
+
+    <script>
+        function hitungBiaya() {
+            const hargaM2 = document.getElementById('tipe').value;
+            const luas = document.getElementById('luas').value;
+            const resultDiv = document.getElementById('result');
+            const totalP = document.getElementById('total');
+
+            if (luas > 0) {
+                const total = hargaM2 * luas;
+                const formatRupiah = new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    maximumFractionDigits: 0
+                }).format(total);
+
+                totalP.innerText = formatRupiah;
+                resultDiv.style.display = 'block';
+                
+                // Auto scroll ke hasil
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            } else {
+                alert("Mohon masukkan luas bangunan yang valid untuk menghitung.");
+            }
+        }
+    </script>
+
+</body>
+</html>
